@@ -1,0 +1,99 @@
+﻿=====================================================================
+ LEIA-ME 1 - COMO FAZER O BANCO DE DADOS FUNCIONAR (APP GYRO)
+=====================================================================
+
+COMO O SISTEMA FUNCIONA
+-----------------------
+   APP (celular)  ->  API (programa em Python)  ->  BANCO (MySQL)
+
+O app NAO fala direto com o banco. A API fica no meio e precisa estar
+LIGADA em um computador. Os 3 precisam funcionar para o app abrir.
+
+O QUE PRECISA ESTAR INSTALADO NO COMPUTADOR
+-------------------------------------------
+ - MySQL 8 e MySQL Workbench
+ - Python 3.11 ou mais novo (python.org). Na instalacao, marque a opcao
+   "Add python.exe to PATH".
+
+---------------------------------------------------------------------
+ PARTE A - PRIMEIRA VEZ (so se faz uma vez no computador)
+---------------------------------------------------------------------
+
+PASSO 1 - Criar o banco e as tabelas
+  1. Abra o MySQL Workbench e de dois cliques na sua conexao
+     (digite a senha do MySQL, se pedir).
+  2. Menu File > Open SQL Script e escolha:  gyro_bd_mysql.sql
+  3. Clique no icone de RAIO para executar tudo.
+  4. Execute UMA UNICA VEZ (rodar de novo da erro de "tabela ja existe").
+
+PASSO 2 - Criar o usuario que a API usa para entrar no banco
+  1. Abra o arquivo  criar_usuario_mysql.sql  no Workbench.
+  2. Troque  TROQUE_POR_SENHA_FORTE  por uma senha de sua escolha
+     (anote essa senha: voce vai usar no Passo 4).
+  3. Execute (raio).
+
+PASSO 3 - Criar os usuarios do app (logins)
+  1. Abra o arquivo  usuarios_iniciais.sql  no Workbench
+     (conectado como root) e execute (raio).
+  2. Isso cria 1 administrador e 4 funcionarios de exemplo.
+  3. As senhas provisorias foram entregues ao responsavel pelo projeto.
+     Troque os nomes e e-mails de exemplo pelos reais quando quiser.
+
+PASSO 4 - Instalar a API
+  1. Abra a pasta  backend  do projeto.
+  2. De dois cliques em:  instalar.bat
+  3. Quando perguntar, digite a senha do MySQL do Passo 2
+     (do usuario gyro_api). O programa cria o arquivo .env sozinho
+     e testa a conexao.
+  4. Espere aparecer "Instalacao concluida".
+
+---------------------------------------------------------------------
+ PARTE B - TODO DIA (para usar o app)
+---------------------------------------------------------------------
+
+  1. O MySQL precisa estar LIGADO
+     (veja "Problemas comuns" abaixo se nao estiver).
+  2. Na pasta backend, de dois cliques em:  iniciar_api.bat
+  3. Deve aparecer "[OK] Conexao com o banco de dados funcionando" e
+     depois "API GYRO LIGADA".
+  4. NAO FECHE a janela preta enquanto o app estiver em uso.
+     Para desligar a API, feche a janela.
+  5. Teste: no navegador do computador, abra
+         http://127.0.0.1:8000/health
+     Deve aparecer  "banco":"conectado".
+
+---------------------------------------------------------------------
+ CRIAR NOVOS LOGINS (funcionarios)
+---------------------------------------------------------------------
+No app nao existe "criar conta". Quem cria os logins e a empresa:
+  - Na pasta backend, de dois cliques em:  criar_usuario.bat
+  - Responda as perguntas (nome, e-mail, tipo, senha provisoria...).
+  - Mais detalhes: COMO_CRIAR_USUARIO.txt
+
+---------------------------------------------------------------------
+ PROBLEMAS COMUNS
+---------------------------------------------------------------------
+"Nao foi possivel conectar ao MySQL" / erro 503 no app
+   -> O MySQL esta desligado. Aperte Windows + R, digite services.msc,
+      procure MySQL80, clique com o botao direito > Iniciar.
+      Dica: duplo clique nele e escolha "Tipo de inicializacao:
+      Automatico" para ligar sozinho com o Windows.
+
+"Usuario ou senha incorretos" (ao ligar a API)
+   -> A senha do arquivo backend\.env nao bate com a do usuario gyro_api.
+      Rode o instalar.bat de novo e responda "s" para refazer o .env.
+
+"O banco gyro_bd nao existe"
+   -> Faltou o Passo 1 (gyro_bd_mysql.sql).
+
+"E-mail ou senha incorretos" (no login do app)
+   -> Confira o e-mail e a senha provisoria. Se esqueceu, crie um novo
+      usuario com o criar_usuario.bat (a senha nao pode ser recuperada).
+
+---------------------------------------------------------------------
+ SEGURANCA
+---------------------------------------------------------------------
+ - NUNCA envie o arquivo  backend\.env  para ninguem (tem a senha do banco).
+ - Guarde as senhas provisorias em local seguro e peca para trocarem.
+ - Quem tem acesso a pasta backend consegue criar usuarios: mantenha
+   essa pasta so com quem administra o sistema.

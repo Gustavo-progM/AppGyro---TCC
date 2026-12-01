@@ -1,0 +1,39 @@
+COMO CRIAR UM USUARIO DO APP GYRO
+=================================
+
+No app nao existe "criar conta": quem cria os logins e a empresa (administrador).
+Existem 2 jeitos. O JEITO 1 e o mais facil.
+
+
+JEITO 1 - Programa com perguntas (recomendado)
+----------------------------------------------
+1. Abra a pasta "backend" do projeto.
+2. De dois cliques em:  criar_usuario.bat
+   (ou, no terminal da pasta backend:
+    .\.venv\Scripts\python.exe criar_usuario.py)
+3. Responda as perguntas: nome, e-mail, tipo (funcionario ou administrador),
+   cargo, departamento, matricula, telefone, admissao e a senha provisoria.
+   A senha nao aparece na tela enquanto voce digita (e normal).
+4. Quando aparecer [OK], entregue o e-mail e a senha provisoria para a pessoa.
+
+Antes de usar, o MySQL precisa estar ligado e o arquivo backend\.env preenchido.
+
+
+JEITO 2 - Pelo MySQL Workbench
+------------------------------
+1. No terminal da pasta backend, rode:
+       .\.venv\Scripts\python.exe gerar_hash.py
+   Digite a senha provisoria e copie a linha que comeca com $2b$12$...
+2. Abra o arquivo novo_usuario.sql no Workbench.
+3. Troque os dados da pessoa e cole a linha copiada no lugar de COLE_O_HASH_AQUI.
+4. Clique no raio para executar.
+
+
+REGRAS
+------
+- A senha precisa ter no minimo 8 caracteres.
+- O e-mail nao pode se repetir (cada pessoa tem um e-mail unico).
+- Tipo "admin" = administrador. Tipo "funcionario" = usuario comum.
+- A senha NUNCA e guardada no banco como digitada: fica criptografada.
+  Se alguem esquecer a senha, nao da para recupera-la: crie uma nova.
+- Nao envie o arquivo .env para ninguem (ele tem a senha do banco).

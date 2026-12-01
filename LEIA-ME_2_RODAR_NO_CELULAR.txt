@@ -1,0 +1,122 @@
+﻿=====================================================================
+ LEIA-ME 2 - COMO RODAR O APP GYRO NO CELULAR (ANDROID)
+=====================================================================
+
+ANTES DE TUDO
+-------------
+O banco e a API precisam estar funcionando. Siga primeiro o arquivo
+LEIA-ME_1_BANCO_DE_DADOS.txt (a API precisa estar ligada com o
+iniciar_api.bat).
+
+---------------------------------------------------------------------
+ PARTE A - PREPARAR O COMPUTADOR (uma vez)
+---------------------------------------------------------------------
+ 1. Flutter e VS Code instalados (ou Android Studio).
+ 2. Windows: ligar o "Modo de Desenvolvedor" (necessario para os pacotes).
+      Aperte Windows + R, digite:  ms-settings:developers
+      e ligue a chave "Modo de Desenvolvedor". Feche e abra o VS Code.
+ 3. No terminal do VS Code, na pasta do projeto (appgyroteste), rode:
+        flutter pub get
+    Se faltar algum pacote, instale:
+        flutter pub add http url_launcher open_filex path_provider
+        flutter pub add file_picker:^8.1.0
+ 4. No arquivo  android\app\src\main\AndroidManifest.xml  confira:
+      - a linha:  <uses-permission android:name="android.permission.INTERNET"/>
+      - dentro da tag <application o texto:  android:usesCleartextTraffic="true"
+
+---------------------------------------------------------------------
+ PARTE B - PREPARAR O CELULAR (Redmi Note 12)
+---------------------------------------------------------------------
+ 1. Configuracoes > Sobre o telefone > toque 7 vezes em
+    "Versao do MIUI" (ou "Versao do OS") para virar desenvolvedor.
+ 2. Configuracoes > Configuracoes adicionais > Opcoes do desenvolvedor:
+      - ligue "Depuracao USB"
+      - ligue "Instalar via USB" (precisa estar logado numa conta Mi,
+        com internet)
+ 3. Conecte o cabo USB no computador. No celular, escolha
+    "Transferencia de arquivos" e toque em "Permitir" na pergunta
+    de depuracao USB.
+ 4. No terminal do VS Code, confira se o celular aparece:
+        flutter devices
+
+---------------------------------------------------------------------
+ PARTE C - CONECTAR O CELULAR A API (escolha UMA opcao)
+---------------------------------------------------------------------
+O endereco da API fica no arquivo  lib\pages\api_service.dart,
+na linha  baseUrl.
+
+OPCAO 1 - POR CABO USB  (recomendada, nao precisa de Wi-Fi)
+   a) Deixe a API ligada (iniciar_api.bat).
+   b) Com o celular conectado por cabo, de dois cliques em
+      conectar_celular_usb.bat  (na pasta backend).
+      O seu celular deve aparecer como "device".
+   c) No api_service.dart deixe:
+         static const baseUrl = 'http://127.0.0.1:8000';
+   d) Se o cabo for desconectado ou o PC reiniciar, rode o
+      conectar_celular_usb.bat de novo.
+
+OPCAO 2 - POR WI-FI (celular e computador na MESMA rede)
+   a) Descubra o IP do computador (aparece na janela do iniciar_api.bat
+      como "Endereco IPv4", ex.: 192.168.0.10).
+   b) No api_service.dart deixe, com o seu IP:
+         static const baseUrl = 'http://192.168.0.10:8000';
+   c) Clique com o botao direito em  liberar_firewall.bat  e escolha
+      "Executar como administrador" (so uma vez).
+   d) Se o IP do computador mudar, o app perde a conexao: peca para
+      fixarem o IP desse computador na rede.
+
+OPCAO 3 - EMULADOR DO ANDROID STUDIO (no proprio computador)
+   No api_service.dart deixe:
+         static const baseUrl = 'http://10.0.2.2:8000';
+
+---------------------------------------------------------------------
+ PARTE D - INSTALAR E ABRIR O APP
+---------------------------------------------------------------------
+ MODO TESTE (celular conectado por cabo):
+   No terminal do VS Code, na pasta do projeto:
+        flutter run
+   (Depois de mudar o baseUrl, PARE o app e rode de novo. O "hot reload"
+    nao pega essa mudanca.)
+
+ GERAR O ARQUIVO DE INSTALACAO (APK):
+        flutter build apk --release
+   O arquivo fica em:
+        build\app\outputs\flutter-apk\app-release.apk
+   Envie para o celular (cabo, Drive ou WhatsApp) e toque nele para instalar.
+   O Android vai pedir para permitir "fontes desconhecidas": autorize.
+   ATENCAO: se o app usar 127.0.0.1 (cabo), ele so funciona com o cabo
+   conectado e o conectar_celular_usb.bat rodado.
+
+---------------------------------------------------------------------
+ RESUMO DO DIA A DIA
+---------------------------------------------------------------------
+   1. Ligar o MySQL (se nao estiver automatico).
+   2. backend\iniciar_api.bat  (deixar a janela aberta).
+   3. Celular no cabo + backend\conectar_celular_usb.bat  (opcao 1).
+   4. Abrir o app e entrar com o login fornecido pela empresa.
+
+---------------------------------------------------------------------
+ PROBLEMAS COMUNS
+---------------------------------------------------------------------
+"Sem conexao com o servidor" / "O servidor demorou para responder"
+   -> A API esta desligada, ou o baseUrl esta errado para o seu caso
+      (cabo = 127.0.0.1, Wi-Fi = IP do PC, emulador = 10.0.2.2).
+      Opcao 1: rode de novo o conectar_celular_usb.bat.
+      Teste no navegador do celular:  http://127.0.0.1:8000/health
+      (cabo) ou  http://IP_DO_PC:8000/health  (Wi-Fi).
+
+"Nao foi possivel conectar ao MySQL"
+   -> O MySQL esta desligado. Veja o LEIA-ME_1_BANCO_DE_DADOS.txt.
+
+"Building with plugins requires symlink support"
+   -> Ligue o Modo de Desenvolvedor do Windows (Parte A, passo 2).
+
+"INSTALL_FAILED_USER_RESTRICTED" ao instalar pelo cabo
+   -> No celular, ligue "Instalar via USB" e entre na conta Mi.
+
+O celular nao aparece no "flutter devices"
+   -> Troque o cabo (alguns so carregam), confira a Depuracao USB e
+      toque em "Permitir" na pergunta do celular.
+
+Erro vermelho de pacote (ex.: file_picker, url_launcher)
+   -> Rode  flutter pub get  e depois  flutter run  de novo.

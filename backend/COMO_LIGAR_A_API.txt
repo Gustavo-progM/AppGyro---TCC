@@ -1,0 +1,59 @@
+COMO LIGAR A API DO GYRO (sem usar o terminal)
+==============================================
+
+A API e o programa que fica entre o aplicativo e o banco de dados.
+Ela precisa estar LIGADA no computador do servidor para o app funcionar.
+
+Todos os arquivos abaixo ficam na pasta "backend". Basta dar DOIS CLIQUES.
+
+
+PRIMEIRA VEZ (so uma vez por computador)
+----------------------------------------
+Pre-requisitos:
+  - Python 3.11 ou mais novo instalado (python.org), com a opcao
+    "Add python.exe to PATH" marcada.
+  - MySQL instalado e ligado, com o banco gyro_bd ja criado
+    (gyro_bd_mysql.sql) e o usuario da API criado (criar_usuario_mysql.sql).
+
+1. Dois cliques em:  instalar.bat
+   Ele instala tudo e pergunta a senha do MySQL (a mesma do usuario gyro_api).
+   Quando aparecer "Instalacao concluida", pode fechar.
+
+2. (Somente se os celulares forem acessar a API por Wi-Fi)
+   Clique com o botao direito em  liberar_firewall.bat  e escolha
+   "Executar como administrador".
+
+
+TODO DIA
+--------
+Dois cliques em:  iniciar_api.bat
+
+  - Vai abrir uma janela preta. NAO FECHE essa janela enquanto o app estiver
+    em uso. Para desligar a API, feche a janela.
+  - Na janela aparece o "Endereco IPv4" do computador (ex.: 192.168.0.10).
+    E esse numero que vai no app (porta 8000).
+
+Teste: abra no navegador  http://127.0.0.1:8000/health
+Deve aparecer "banco":"conectado".
+
+
+LIGAR SOZINHA QUANDO O WINDOWS INICIAR (opcional)
+-------------------------------------------------
+Dois cliques em:  ligar_com_windows.bat
+A API passa a ligar sozinha (minimizada) quando alguem entra no Windows.
+Para desfazer:  desligar_com_windows.bat
+
+
+CRIAR LOGINS DOS FUNCIONARIOS
+-----------------------------
+Dois cliques em:  criar_usuario.bat
+(veja COMO_CRIAR_USUARIO.txt)
+
+
+DICAS
+-----
+- O celular e o computador precisam estar na MESMA rede Wi-Fi.
+- Se o numero (IP) do computador mudar, o app deixa de achar a API. Peca ao
+  responsavel da rede para fixar o IP desse computador.
+- Se algo der erro, a janela preta mostra a mensagem. Copie e envie para
+  quem cuida do sistema.
